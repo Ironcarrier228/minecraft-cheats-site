@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft News - Обновления</title>
+    <link rel="icon" type="image/png" href="/skull.png">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 2em;
+            margin: 0;
+            text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .nav-links {
+            margin-top: 20px;
+        }
+        
+        .nav-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .update-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .update-version {
+            color: #4CAF50;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px #4CAF50;
+        }
+        
+        .update-name {
+            color: #fff;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        
+        .update-meta {
+            color: #888;
+            font-size: 0.6em;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        
+        .feature-list {
+            font-size: 0.7em;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        .feature-list h4 {
+            color: #4CAF50;
+            font-size: 0.9em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .feature-list ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .feature-list li {
+            margin-bottom: 8px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.5em;
+            margin-left: 10px;
+        }
+        
+        .status-released {
+            background: #4CAF50;
+            color: #000;
+        }
+        
+        .status-beta {
+            background: #FF9800;
+            color: #000;
+        }
+        
+        .status-snapshot {
+            background: #2196F3;
+            color: #fff;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.7em;
+            color: #888;
+            border-top: 2px solid #4CAF50;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50; }
+            to { text-shadow: 0 0 20px #4CAF50, 0 0 40px #4CAF50; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔄 Minecraft Updates 🔄</h1>
+        <div class="nav-links">
+            <a href="/">Главная</a>
+            <a href="/news">Новости</a>
+            <a href="/updates" class="active">Обновления</a>
+            <a href="/guides">Гайды</a>
+            <a href="/about">О нас</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="update-card">
+            <div class="update-version">Minecraft 1.21.3 <span class="status-badge status-released">Выпущено</span></div>
+            <div class="update-name">"Automation & Redstone"</div>
+            <div class="update-meta">
+                Дата выхода: 16 октября 2024 | Размер: ~150 МБ
+            </div>
+            <div class="feature-list">
+                <h4>🔧 Новые блоки и предметы:</h4>
+                <ul>
+                    <li>Программируемый редстоун-процессор</li>
+                    <li>Улучшенные датчики движения и света</li>
+                    <li>Беспроводные редстоун-передатчики</li>
+                    <li>Автоматические сортировщики предметов</li>
+                </ul>
+                
+                <h4>⚡ Улучшения механики:</h4>
+                <ul>
+                    <li>Оптимизация работы редстоун-схем на 40%</li>
+                    <li>Новая система логических операций</li>
+                    <li>Улучшенная синхронизация сигналов</li>
+                </ul>
+                
+                <h4>🐛 Исправления ошибок:</h4>
+                <ul>
+                    <li>Исправлена задержка в работе поршней</li>
+                    <li>Устранены проблемы с дюпликацией предметов</li>
+                    <li>Исправлена работа командных блоков в мультиплеере</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="update-card">
+            <div class="update-version">Minecraft 1.21.2 <span class="status-badge status-released">Выпущено</span></div>
+            <div class="update-name">"Underground Wonders"</div>
+            <div class="update-meta">
+                Дата выхода: 28 сентября 2024 | Размер: ~200 МБ
+            </div>
+            <div class="feature-list">
+                <h4>🏰 Новые структуры:</h4>
+                <ul>
+                    <li>Древние подземные библиотеки</li>
+                    <li>Заброшенные алхимические лаборатории</li>
+                    <li>Подземные сады с уникальными растениями</li>
+                    <li>Сокровищницы с редкими артефактами</li>
+                </ul>
+                
+                <h4>🌱 Новые блоки:</h4>
+                <ul>
+                    <li>Светящиеся кристаллы (5 видов)</li>
+                    <li>Древесина подземных грибов</li>
+                    <li>Магические руды с особыми свойствами</li>
+                </ul>
+                
+                <h4>🎯 Улучшения геймплея:</h4>
+                <ul>
+                    <li>Новые зачарования для исследований</li>
+                    <li>Улучшенная система освещения пещер</li>
+                    <li>Добавлены достижения за исследование структур</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="update-card">
+            <div class="update-version">Minecraft 1.22 <span class="status-badge status-snapshot">Snapshot</span></div>
+            <div class="update-name">"The End Expansion"</div>
+            <div class="update-meta">
+                Ожидаемая дата: Декабрь 2024 | Статус: В разработке
+            </div>
+            <div class="feature-list">
+                <h4>🚀 Планируемые нововведения:</h4>
+                <ul>
+                    <li>Расширение измерения Энда</li>
+                    <li>Новые виды эндерменов и эндер-мобов</li>
+                    <li>Эндер-города с улучшенной архитектурой</li>
+                    <li>Новые эндер-блоки и материалы</li>
+                </ul>
+                
+                <h4>⚔️ Боевая система:</h4>
+                <ul>
+                    <li>Новые виды эндер-оружия</li>
+                    <li>Улучшенные элитры с дополнительными возможностями</li>
+                    <li>Новые зачарования для исследования Энда</li>
+                </ul>
+                
+                <h4>🔮 Магическая система:</h4>
+                <ul>
+                    <li>Эндер-магия и заклинания</li>
+                    <li>Телепортационные порталы</li>
+                    <li>Измерительные кристаллы времени и пространства</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="update-card">
+            <div class="update-version">Minecraft 1.21.4 <span class="status-badge status-beta">Beta</span></div>
+            <div class="update-name">"Performance & Optimization"</div>
+            <div class="update-meta">
+                Ожидаемая дата: Ноябрь 2024 | Статус: Бета-тестирование
+            </div>
+            <div class="feature-list">
+                <h4>⚡ Оптимизация производительности:</h4>
+                <ul>
+                    <li>Увеличение FPS на 35% в среднем</li>
+                    <li>Сокращение времени загрузки миров на 50%</li>
+                    <li>Улучшенное использование многоядерных процессоров</li>
+                    <li>Оптимизация работы с большими мирами</li>
+                </ul>
+                
+                <h4>🔧 Технические улучшения:</h4>
+                <ul>
+                    <li>Новый движок рендеринга</li>
+                    <li>Улучшенная система управления памятью</li>
+                    <li>Оптимизация сетевого кода для мультиплеера</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2024 Minecraft News. Все права защищены. | 
+        <a href="/">Главная</a> | 
+        <a href="/news">Новости</a> | 
+        <a href="/updates">Обновления</a> | 
+        <a href="/guides">Гайды</a>
+    </footer>
+</body>
+</html>

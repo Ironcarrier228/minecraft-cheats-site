@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EliteCheats - Главная</title>
+    <title>Minecraft News - Главная</title>
     <link rel="icon" type="image/png" href="/skull.png">
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
@@ -11,114 +11,217 @@
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
             font-family: 'Press Start 2P', cursive;
             color: #fff;
+            line-height: 1.6;
         }
-        .container {
-            flex: 1;
+        
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
             text-align: center;
-            background: rgba(0, 0, 0, 0.8);
-            margin: 40px;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
-            animation: fadeIn 1s ease-in-out;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
         }
+        
         h1 {
-            font-size: 1.5em;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.7);
+            font-size: 2em;
+            margin: 0;
+            text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50;
             animation: glow 2s infinite alternate;
         }
-        form {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-        }
-        input[type="text"],
-        input[type="password"] {
-            padding: 10px;
-            font-family: 'Press Start 2P', cursive;
-            background: #333;
-            color: #fff;
-            border: 2px solid #ff4444;
-            border-radius: 5px;
-            text-align: center;
-            outline: none;
-        }
-        input[type="submit"] {
-            padding: 10px 20px;
-            background: #ff4444;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: transform 0.1s, box-shadow 0.3s;
-            box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
-        }
-        input[type="submit"]:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
-        }
+        
         .nav-links {
-            margin-bottom: 30px;
+            margin-top: 20px;
         }
+        
         .nav-links a {
-            color: #ff4444;
+            color: #4CAF50;
             text-decoration: none;
-            margin: 0 15px;
-            font-size: 0.9em;
-            transition: color 0.3s;
+            margin: 0 20px;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border: 2px solid transparent;
+            border-radius: 5px;
         }
+        
         .nav-links a:hover {
-            color: #00ff00;
+            color: #fff;
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+            text-shadow: 0 0 10px #4CAF50;
         }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .news-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+        }
+        
+        .news-card h3 {
+            color: #4CAF50;
+            font-size: 1em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #4CAF50;
+        }
+        
+        .news-card p {
+            font-size: 0.7em;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .news-date {
+            color: #888;
+            font-size: 0.6em;
+            text-align: right;
+        }
+        
+        .welcome-section {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(76, 175, 80, 0.4);
+            margin-bottom: 40px;
+        }
+        
+        .welcome-section h2 {
+            color: #4CAF50;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        .welcome-section p {
+            font-size: 0.8em;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
         footer {
-            background: rgba(0, 0, 0, 0.9);
-            padding: 10px;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
             text-align: center;
             font-size: 0.7em;
             color: #888;
+            border-top: 2px solid #4CAF50;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            margin-top: 60px;
         }
+        
         footer a {
-            color: #ff4444;
+            color: #4CAF50;
             text-decoration: none;
+            margin: 0 10px;
             transition: color 0.3s;
         }
+        
         footer a:hover {
-            color: #00ff00;
+            color: #fff;
+            text-shadow: 0 0 10px #4CAF50;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        
         @keyframes glow {
-            from { text-shadow: 2px 2px 4px rgba(255, 0, 0, 0.7); }
-            to { text-shadow: 2px 2px 10px rgba(255, 0, 0, 1); }
+            from { text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50; }
+            to { text-shadow: 0 0 20px #4CAF50, 0 0 40px #4CAF50; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <header>
+        <h1>🎮 Minecraft News 🎮</h1>
         <div class="nav-links">
             <a href="/">Главная</a>
-            <a href="/login">Вход</a>
-            <a href="/register">Регистрация</a>
-            <a href="/cheats">Читы</a>
+            <a href="/news">Новости</a>
+            <a href="/updates">Обновления</a>
+            <a href="/guides">Гайды</a>
+            <a href="/about">О нас</a>
         </div>
-        <h1>EliteCheats - Главная</h1>
-        <form action="/login" method="POST">
-            <input type="text" name="username" placeholder="Логин" required>
-            <input type="password" name="password" placeholder="Пароль" required>
-            <input type="submit" value="Войти">
-        </form>
+    </header>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h2>Добро пожаловать в мир Minecraft!</h2>
+            <p>Здесь вы найдете самые свежие новости, обновления и интересные факты о любимой игре миллионов. 
+            Следите за последними событиями в мире блоков и приключений!</p>
+        </div>
+
+        <div class="news-grid">
+            <div class="news-card">
+                <h3>🚀 Minecraft 1.21 - Обновление "Tricky Trials"</h3>
+                <p>Новое масштабное обновление принесло в игру испытательные камеры, новые блоки и мобов! 
+                Исследуйте подземные структуры и сражайтесь с Breeze - новым враждебным мобом.</p>
+                <div class="news-date">15 октября 2024</div>
+            </div>
+
+            <div class="news-card">
+                <h3>⚔️ Новые возможности боевой системы</h3>
+                <p>Разработчики анонсировали улучшения в боевой механике. Новые виды оружия, 
+                улучшенная система блокирования и более динамичные сражения ждут игроков.</p>
+                <div class="news-date">12 октября 2024</div>
+            </div>
+
+            <div class="news-card">
+                <h3>🏗️ Строительные блоки нового поколения</h3>
+                <p>В следующем обновлении появятся революционные строительные материалы с уникальными свойствами. 
+                Медные блоки получат новые варианты окисления и декоративные элементы.</p>
+                <div class="news-date">10 октября 2024</div>
+            </div>
+
+            <div class="news-card">
+                <h3>🌍 Minecraft Live 2024 - Итоги</h3>
+                <p>Подведены итоги ежегодного события Minecraft Live. Игроки проголосовали за нового моба, 
+                а разработчики показали планы развития игры на ближайший год.</p>
+                <div class="news-date">8 октября 2024</div>
+            </div>
+
+            <div class="news-card">
+                <h3>🎨 Новые возможности для творчества</h3>
+                <p>Представлены улучшенные инструменты для создателей контента. Новый редактор структур 
+                и расширенные возможности командных блоков откроют безграничные возможности.</p>
+                <div class="news-date">5 октября 2024</div>
+            </div>
+
+            <div class="news-card">
+                <h3>🔧 Оптимизация производительности</h3>
+                <p>Команда разработчиков работает над значительным улучшением производительности игры. 
+                Ожидается увеличение FPS на 30% и сокращение времени загрузки миров.</p>
+                <div class="news-date">3 октября 2024</div>
+            </div>
+        </div>
     </div>
+
     <footer>
-        © 2025 EliteCheats. Все права защищены. | <a href="/">Главная</a> | <a href="/login">Вход</a> | <a href="/register">Регистрация</a>
+        © 2024 Minecraft News. Все права защищены. | 
+        <a href="/">Главная</a> | 
+        <a href="/news">Новости</a> | 
+        <a href="/updates">Обновления</a> | 
+        <a href="/guides">Гайды</a>
     </footer>
 </body>
 </html>

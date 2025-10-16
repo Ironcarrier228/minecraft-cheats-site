@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft News - Новости</title>
+    <link rel="icon" type="image/png" href="/skull.png">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 2em;
+            margin: 0;
+            text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .nav-links {
+            margin-top: 20px;
+        }
+        
+        .nav-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .news-article {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .news-article h2 {
+            color: #4CAF50;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #4CAF50;
+        }
+        
+        .news-meta {
+            color: #888;
+            font-size: 0.6em;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        
+        .news-content {
+            font-size: 0.7em;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        .news-content p {
+            margin-bottom: 15px;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.7em;
+            color: #888;
+            border-top: 2px solid #4CAF50;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50; }
+            to { text-shadow: 0 0 20px #4CAF50, 0 0 40px #4CAF50; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📰 Minecraft News 📰</h1>
+        <div class="nav-links">
+            <a href="/">Главная</a>
+            <a href="/news" class="active">Новости</a>
+            <a href="/updates">Обновления</a>
+            <a href="/guides">Гайды</a>
+            <a href="/about">О нас</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <article class="news-article">
+            <h2>🚀 Minecraft 1.21.3 - Новые возможности автоматизации</h2>
+            <div class="news-meta">
+                Опубликовано: 16 октября 2024 | Категория: Обновления | Автор: MinecraftTeam
+            </div>
+            <div class="news-content">
+                <p>Разработчики Minecraft представили долгожданное обновление 1.21.3, которое принесло множество улучшений в систему автоматизации. Теперь игроки могут создавать более сложные и эффективные механизмы.</p>
+                
+                <p>Основные нововведения включают:</p>
+                <p>• Новые типы редстоун-компонентов с улучшенной логикой<br>
+                • Возможность программирования командных блоков через графический интерфейс<br>
+                • Улучшенная система датчиков и активаторов<br>
+                • Новые блоки для создания сложных механизмов</p>
+                
+                <p>Это обновление особенно понравится любителям технических построек и создателям сложных ферм. Возможности для творчества теперь практически безграничны!</p>
+            </div>
+        </article>
+
+        <article class="news-article">
+            <h2>🏰 Новые структуры в подземельях</h2>
+            <div class="news-meta">
+                Опубликовано: 14 октября 2024 | Категория: Контент | Автор: MinecraftTeam
+            </div>
+            <div class="news-content">
+                <p>В следующем снапшоте появятся совершенно новые подземные структуры, которые сделают исследование пещер еще более увлекательным.</p>
+                
+                <p>Новые структуры включают:</p>
+                <p>• Древние библиотеки с уникальными зачарованными книгами<br>
+                • Подземные сады с редкими растениями<br>
+                • Заброшенные лаборатории алхимиков<br>
+                • Сокровищницы с новыми видами лута</p>
+                
+                <p>Каждая структура будет иметь свои уникальные загадки и испытания, которые потребуют от игроков смекалки и мастерства.</p>
+            </div>
+        </article>
+
+        <article class="news-article">
+            <h2>⚔️ Балансировка PvP системы</h2>
+            <div class="news-meta">
+                Опубликовано: 12 октября 2024 | Категория: Геймплей | Автор: MinecraftTeam
+            </div>
+            <div class="news-content">
+                <p>Команда разработчиков провела масштабную работу по улучшению баланса в PvP сражениях. Изменения коснулись как оружия, так и брони.</p>
+                
+                <p>Основные изменения:</p>
+                <p>• Переработана система критических ударов<br>
+                • Улучшена механика блокирования щитом<br>
+                • Добавлены новые зачарования для PvP<br>
+                • Оптимизирована скорость атаки различных видов оружия</p>
+                
+                <p>Эти изменения сделают PvP более динамичным и сбалансированным, что особенно важно для серверов с PvP режимом.</p>
+            </div>
+        </article>
+
+        <article class="news-article">
+            <h2>🎨 Новые возможности для строителей</h2>
+            <div class="news-meta">
+                Опубликовано: 10 октября 2024 | Категория: Творчество | Автор: MinecraftTeam
+            </div>
+            <div class="news-content">
+                <p>Строители получат множество новых инструментов для реализации своих творческих идей. Новые блоки и механики откроют безграничные возможности.</p>
+                
+                <p>Что нового для строителей:</p>
+                <p>• Блоки с изменяемой текстурой<br>
+                • Новые варианты лестниц и плит<br>
+                • Улучшенная система освещения<br>
+                • Возможность создания собственных текстур в игре</p>
+                
+                <p>Эти нововведения позволят создавать еще более детализированные и красивые постройки, воплощая самые смелые архитектурные идеи.</p>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        © 2024 Minecraft News. Все права защищены. | 
+        <a href="/">Главная</a> | 
+        <a href="/news">Новости</a> | 
+        <a href="/updates">Обновления</a> | 
+        <a href="/guides">Гайды</a>
+    </footer>
+</body>
+</html>
