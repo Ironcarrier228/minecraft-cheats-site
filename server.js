@@ -1,96 +1,117 @@
-// Загрузка переменных окружения из .env
-require('dotenv').config();
-
 const express = require('express');
 const path = require('path');
-const { MongoClient } = require('mongodb');
 const fs = require('fs');
 
 const app = express();
 const port = process.env.PORT || 3000;
-const uri = process.env.MONGODB_URI;
 
-if (!uri) {
-    console.error("❌ Переменная MONGODB_URI не определена!");
-    process.exit(1);
-}
+// Middleware
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.urlencoded({ extended: true }));
 
-const client = new MongoClient(uri, { useUnifiedTopology: true });
-let usersCollection;
+// ===== Статические HTML-страницы =====
+const staticPages = ['/', '/news', '/updates', '/guides', '/about'];
+staticPages.forEach(route => {
+    const fileName = route === '/' ? 'index.html' : route.substring(1) + '.html';
+    app.get(route, (req, res) => {
+        const filePath = path.join(__dirname, 'public', fileName);
+        // Проверяем существование файла
+        if (fs.existsSync(filePath)) {
+            res.sendFile(filePath);
+        } else {
+            res.status(404).send(`
+                <html>
+                <head>
+                    <title>404 - Страница не найдена</title>
+                    <style>
+                        body { 
+                            font-family: Arial, sans-serif; 
+                            text-align: center; 
+                            padding: 50px;
+                            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
+                            color: white;
+                        }
+                        h1 { font-size: 3em; margin-bottom: 20px; }
+                        p { font-size: 1.2em; margin-bottom: 30px; }
+                        a { color: #4CAF50; text-decoration: none; font-weight: bold; }
+                        a:hover { text-decoration: underline; }
+                    </style>
+                </head>
+                <body>
+                    <h1>404</h1>
+                    <p>Страница не найдена</p>
+                    <p><a href="/">← Вернуться на главную</a></p>
+                </body>
+                </html>
+            `);
+        }
+    });
+});
 
-async function startServer() {
-    try {
-        await client.connect();
-        const db = client.db('minecraft');
-        usersCollection = db.collection('users');
-        console.log('✅ Подключено к MongoDB');
-
-        // Middleware
-        app.use(express.static(path.join(__dirname, 'public')));
-        app.use(express.urlencoded({ extended: true }));
-
-        // ===== Статические HTML-страницы =====
-        const staticPages = ['/', '/register', '/login', '/cheats', '/about', '/viruses', '/clients', '/cfg'];
-        staticPages.forEach(route => {
-            const fileName = route === '/' ? 'index.html' : route.substring(1) + '.html';
-            app.get(route, (req, res) => {
-                res.sendFile(path.join(__dirname, 'public', fileName));
-            });
-        });
-
-        // ===== Обработка регистрации =====
-        app.post('/register', async (req, res) => {
-            const { username, password } = req.body;
-            if (!username || !password) return res.send('⚠️ Заполните все поля');
-
-            try {
-                const existing = await usersCollection.findOne({ username });
-                if (existing) return res.send('⚠️ Пользователь уже существует');
-
-                await usersCollection.insertOne({ username, password });
-                res.redirect('/login');
-            } catch (err) {
-                console.error(err);
-                res.status(500).send('❌ Ошибка при регистрации: ' + err.message);
+// ===== Список CFG-файлов (для совместимости) =====
+app.get('/cfg-files', (req, res) => {
+    const cfgDir = path.join(__dirname, 'public', 'cfg');
+    if (fs.existsSync(cfgDir)) {
+        fs.readdir(cfgDir, (err, files) => {
+            if (err) {
+                return res.status(500).json({ error: '❌ Ошибка чтения CFG-файлов' });
             }
+            res.json(files);
         });
-
-        // ===== Обработка логина =====
-        app.post('/login', async (req, res) => {
-            const { username, password } = req.body;
-            try {
-                const user = await usersCollection.findOne({ username, password });
-                if (user) {
-                    res.redirect('/cheats');
-                } else {
-                    res.send('❌ Неверный логин или пароль');
-                }
-            } catch (err) {
-                console.error(err);
-                res.status(500).send('❌ Ошибка при входе: ' + err.message);
-            }
-        });
-
-        // ===== Список CFG-файлов =====
-        app.get('/cfg-files', (req, res) => {
-            const cfgDir = path.join(__dirname, 'public', 'cfg');
-            fs.readdir(cfgDir, (err, files) => {
-                if (err) {
-                    return res.status(500).json({ error: '❌ Ошибка чтения CFG-файлов' });
-                }
-                res.json(files);
-            });
-        });
-
-        // ===== Запуск сервера =====
-        app.listen(port, () => {
-            console.log(`🚀 Сервер запущен: http://localhost:${port}`);
-        });
-
-    } catch (error) {
-        console.error('❌ Ошибка подключения к MongoDB:', error.message);
-        process.exit(1);
+    } else {
+        res.json([]);
     }
-}
+});
 
-startServer();
+// ===== Обработка всех остальных маршрутов =====
+app.get('*', (req, res) => {
+    res.status(404).send(`
+        <html>
+        <head>
+            <title>404 - Страница не найдена</title>
+            <style>
+                body { 
+                    font-family: 'Press Start 2P', cursive; 
+                    text-align: center; 
+                    padding: 50px;
+                    background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
+                    color: white;
+                    line-height: 1.6;
+                }
+                h1 { font-size: 2em; margin-bottom: 20px; text-shadow: 0 0 10px #4CAF50; }
+                p { font-size: 0.8em; margin-bottom: 30px; }
+                a { 
+                    color: #4CAF50; 
+                    text-decoration: none; 
+                    font-weight: bold;
+                    padding: 10px 20px;
+                    border: 2px solid #4CAF50;
+                    border-radius: 5px;
+                    transition: all 0.3s;
+                }
+                a:hover { 
+                    background: #4CAF50;
+                    color: #000;
+                }
+            </style>
+            <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+        </head>
+        <body>
+            <h1>🎮 404 - Страница не найдена 🎮</h1>
+            <p>Упс! Похоже, эта страница ушла в Нижний мир...</p>
+            <p><a href="/">← Вернуться на главную</a></p>
+        </body>
+        </html>
+    `);
+});
+
+// ===== Запуск сервера =====
+app.listen(port, () => {
+    console.log(`🚀 Minecraft News сервер запущен: http://localhost:${port}`);
+    console.log(`📰 Доступные страницы:`);
+    console.log(`   • Главная: http://localhost:${port}/`);
+    console.log(`   • Новости: http://localhost:${port}/news`);
+    console.log(`   • Обновления: http://localhost:${port}/updates`);
+    console.log(`   • Гайды: http://localhost:${port}/guides`);
+    console.log(`   • О нас: http://localhost:${port}/about`);
+});

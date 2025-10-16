@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft News - Гайды</title>
+    <link rel="icon" type="image/png" href="/skull.png">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 50%, #1B5E20 100%);
+            font-family: 'Press Start 2P', cursive;
+            color: #fff;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 2em;
+            margin: 0;
+            text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50;
+            animation: glow 2s infinite alternate;
+        }
+        
+        .nav-links {
+            margin-top: 20px;
+        }
+        
+        .nav-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.8em;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: #fff;
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.2);
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .guide-card {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid rgba(76, 175, 80, 0.3);
+        }
+        
+        .guide-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.5);
+        }
+        
+        .guide-card h3 {
+            color: #4CAF50;
+            font-size: 1em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #4CAF50;
+        }
+        
+        .guide-difficulty {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.5em;
+            margin-bottom: 15px;
+        }
+        
+        .difficulty-easy {
+            background: #4CAF50;
+            color: #000;
+        }
+        
+        .difficulty-medium {
+            background: #FF9800;
+            color: #000;
+        }
+        
+        .difficulty-hard {
+            background: #F44336;
+            color: #fff;
+        }
+        
+        .guide-card p {
+            font-size: 0.7em;
+            line-height: 1.8;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .guide-steps {
+            font-size: 0.6em;
+            color: #aaa;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+        
+        .guide-steps ol {
+            padding-left: 20px;
+        }
+        
+        .guide-steps li {
+            margin-bottom: 8px;
+        }
+        
+        footer {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            text-align: center;
+            font-size: 0.7em;
+            color: #888;
+            border-top: 2px solid #4CAF50;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            margin-top: 60px;
+        }
+        
+        footer a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #4CAF50;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #4CAF50, 0 0 20px #4CAF50; }
+            to { text-shadow: 0 0 20px #4CAF50, 0 0 40px #4CAF50; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Minecraft Guides 📚</h1>
+        <div class="nav-links">
+            <a href="/">Главная</a>
+            <a href="/news">Новости</a>
+            <a href="/updates">Обновления</a>
+            <a href="/guides" class="active">Гайды</a>
+            <a href="/about">О нас</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="guides-grid">
+            <div class="guide-card">
+                <h3>🏠 Строительство идеального дома</h3>
+                <span class="guide-difficulty difficulty-easy">Легко</span>
+                <p>Научитесь создавать красивые и функциональные дома в Minecraft. От выбора места до финальной отделки.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Выберите подходящее место для строительства</li>
+                        <li>Создайте план и фундамент</li>
+                        <li>Постройте стены и крышу</li>
+                        <li>Добавьте окна и двери</li>
+                        <li>Обустройте интерьер</li>
+                        <li>Создайте ландшафтный дизайн</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>⚔️ Эффективная добыча ресурсов</h3>
+                <span class="guide-difficulty difficulty-medium">Средне</span>
+                <p>Оптимальные стратегии добычи алмазов, золота и других ценных ресурсов. Максимизируйте свою эффективность!</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Изучите распределение руд по уровням</li>
+                        <li>Создайте правильные инструменты</li>
+                        <li>Освойте технику "ветвистой" добычи</li>
+                        <li>Используйте зачарования Fortune и Efficiency</li>
+                        <li>Постройте автоматические фермы</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🔧 Редстоун для начинающих</h3>
+                <span class="guide-difficulty difficulty-medium">Средне</span>
+                <p>Изучите основы редстоун-механики и создайте свои первые автоматические устройства.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Изучите базовые редстоун-компоненты</li>
+                        <li>Поймите принципы передачи сигнала</li>
+                        <li>Создайте простые логические схемы</li>
+                        <li>Постройте автоматические двери</li>
+                        <li>Сделайте систему освещения</li>
+                        <li>Создайте ферму для мобов</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🌾 Автоматические фермы</h3>
+                <span class="guide-difficulty difficulty-hard">Сложно</span>
+                <p>Постройте эффективные автоматические фермы для всех видов ресурсов: от пшеницы до железа.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Спроектируйте ферму пшеницы с водой</li>
+                        <li>Создайте ферму для животных</li>
+                        <li>Постройте железную ферму с големами</li>
+                        <li>Сделайте ферму опыта с мобами</li>
+                        <li>Автоматизируйте сбор и сортировку</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🏰 Защита от мобов</h3>
+                <span class="guide-difficulty difficulty-easy">Легко</span>
+                <p>Научитесь эффективно защищать свои постройки от враждебных мобов и создавайте безопасные зоны.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Изучите механики спавна мобов</li>
+                        <li>Создайте правильное освещение</li>
+                        <li>Постройте защитные стены и рвы</li>
+                        <li>Используйте ловушки и турели</li>
+                        <li>Создайте безопасные маршруты</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🎯 Прохождение Энда</h3>
+                <span class="guide-difficulty difficulty-hard">Сложно</span>
+                <p>Подготовьтесь к битве с Эндер Драконом и изучите все секреты измерения Энда.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Соберите необходимое снаряжение</li>
+                        <li>Найдите крепость и портал</li>
+                        <li>Подготовьтесь к битве с драконом</li>
+                        <li>Изучите тактики боя</li>
+                        <li>Исследуйте внешние острова Энда</li>
+                        <li>Найдите Эндер-города и корабли</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🏭 Промышленные комплексы</h3>
+                <span class="guide-difficulty difficulty-hard">Сложно</span>
+                <p>Создайте масштабные промышленные комплексы для автоматизации всех процессов в игре.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Спланируйте логистическую сеть</li>
+                        <li>Создайте центральную систему хранения</li>
+                        <li>Постройте конвейерные линии</li>
+                        <li>Автоматизируйте крафт предметов</li>
+                        <li>Создайте систему мониторинга</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🎨 Декоративное строительство</h3>
+                <span class="guide-difficulty difficulty-medium">Средне</span>
+                <p>Освойте искусство декоративного строительства и создавайте потрясающие архитектурные шедевры.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Изучите принципы композиции</li>
+                        <li>Освойте работу с цветами и текстурами</li>
+                        <li>Создайте детализированные фасады</li>
+                        <li>Добавьте ландшафтный дизайн</li>
+                        <li>Используйте освещение для атмосферы</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guide-card">
+                <h3>🚀 Оптимизация производительности</h3>
+                <span class="guide-difficulty difficulty-medium">Средне</span>
+                <p>Узнайте, как оптимизировать свой мир для лучшей производительности и стабильной работы.</p>
+                <div class="guide-steps">
+                    <ol>
+                        <li>Настройте параметры игры</li>
+                        <li>Оптимизируйте редстоун-схемы</li>
+                        <li>Управляйте количеством мобов</li>
+                        <li>Используйте эффективные фермы</li>
+                        <li>Очистите неиспользуемые области</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2024 Minecraft News. Все права защищены. | 
+        <a href="/">Главная</a> | 
+        <a href="/news">Новости</a> | 
+        <a href="/updates">Обновления</a> | 
+        <a href="/guides">Гайды</a>
+    </footer>
+</body>
+</html>
