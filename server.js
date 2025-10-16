@@ -15,7 +15,7 @@ if (!uri) {
     process.exit(1);
 }
 
-const client = new MongoClient(uri, { useUnifiedTopology: true });
+const client = new MongoClient(uri);
 let usersCollection;
 
 async function startServer() {

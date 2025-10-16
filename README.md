@@ -1,3 +1,38 @@
-"# minecraft-cheats-site" 
-"# minecraft-cheats-site" 
-"# minecraft-cheats-site" 
+# EliteCheats - Minecraft Cheats Site
+
+Веб-сайт для читов Minecraft с системой регистрации и авторизации.
+
+## Установка и запуск
+
+1. Установите зависимости:
+```bash
+npm install
+```
+
+2. Создайте файл `.env` на основе `.env.example`:
+```bash
+cp .env.example .env
+```
+
+3. Настройте переменные окружения в файле `.env`:
+   - `MONGODB_URI` - строка подключения к MongoDB
+   - `PORT` - порт сервера (по умолчанию 3000)
+
+4. Запустите сервер:
+```bash
+npm start
+```
+
+## Структура проекта
+
+- `server.js` - основной файл сервера Express.js
+- `public/` - статические файлы (HTML, CSS, изображения)
+- `package.json` - зависимости и скрипты
+
+## Возможные проблемы
+
+### Ошибка "MONGODB_URI не определена"
+Убедитесь, что файл `.env` существует и содержит корректную строку подключения к MongoDB.
+
+### Ошибка 404 на странице /login
+Убедитесь, что файл `public/login.html` существует. 
